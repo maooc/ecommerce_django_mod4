@@ -3,6 +3,16 @@ from django.contrib.auth.models import User
 
 # Create your models here.
 
+class Category(models.Model):
+	name = models.CharField(max_length=200)
+	slug = models.SlugField(unique=True)
+
+	def __str__(self):
+		return self.name
+
+	class Meta:
+		verbose_name_plural = 'Categories'
+
 class Customer(models.Model):
 	user = models.OneToOneField(User, null=True, blank=True, on_delete=models.CASCADE)
 	name = models.CharField(max_length=200, null=True)
@@ -17,6 +27,7 @@ class Product(models.Model):
 	price = models.FloatField()
 	digital = models.BooleanField(default=False,null=True, blank=True)
 	image = models.ImageField(null=True, blank=True)
+	category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True)
 
 	def __str__(self):
 		return self.name

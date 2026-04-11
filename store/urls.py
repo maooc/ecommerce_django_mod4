@@ -3,8 +3,8 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-	#Leave as empty string for base url
 	path('', views.store, name="store"),
+	path('category/<str:category_slug>/', views.store, name="product_by_category"),
 	path('cart/', views.cart, name="cart"),
 	path('checkout/', views.checkout, name="checkout"),
 
