@@ -2,6 +2,18 @@
 {% load static %}
 {% block content %}
 	<div class="row">
+		<div class="col-lg-12">
+			<div class="box-element">
+				<strong>Categories:</strong>
+				<a class="btn btn-outline-{% if not current_category_id %}primary{% else %}secondary{% endif %}" href="{% url 'store' %}">All</a>
+				{% for category in categories %}
+					<a class="btn btn-outline-{% if current_category_id == category.id %}primary{% else %}secondary{% endif %}" href="{% url 'store_by_category' category.id %}">{{ category.name }}</a>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+	<br>
+	<div class="row">
 		{% for product in products %}
 		<div class="col-lg-4">
 			<img class="thumbnail" src="{{product.imageURL}}">
