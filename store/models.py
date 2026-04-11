@@ -41,7 +41,7 @@ class Order(models.Model):
 	@property
 	def shipping(self):
 		shipping = False
-		orderitems = self.orderitem_set.all()
+		orderitems = self.orderitem_set.all().select_related('product')
 		for i in orderitems:
 			if i.product.digital == False:
 				shipping = True
