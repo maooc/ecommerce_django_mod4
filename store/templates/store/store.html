@@ -1,12 +1,25 @@
 {% extends 'store/main.html' %}
 {% load static %}
 {% block content %}
+	<div class="row mb-4">
+		<div class="col-12">
+			<div class="btn-group" role="group">
+				<a href="{% url 'store' %}" class="btn btn-outline-secondary {% if not request.path|slice:'9' == '/category/' %}active{% endif %}">All</a>
+				{% for category in categories %}
+				<a href="{% url 'product_by_category' category.slug %}" class="btn btn-outline-secondary">{{ category.name }}</a>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
 	<div class="row">
 		{% for product in products %}
 		<div class="col-lg-4">
 			<img class="thumbnail" src="{{product.imageURL}}">
 			<div class="box-element product">
 				<h6><strong>{{product.name}}</strong></h6>
+				{% if product.category %}
+				<small class="text-muted">{{ product.category.name }}</small>
+				{% endif %}
 				<hr>
 
 				<button data-product="{{product.id}}" data-action="add" class="btn btn-outline-secondary add-btn update-cart">Add to Cart</button>
