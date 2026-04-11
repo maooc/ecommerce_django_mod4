@@ -5,15 +5,27 @@ import datetime
 from .models import * 
 from .utils import cookieCart, cartData, guestOrder
 
-def store(request):
+def store(request, category_slug=None):
 	data = cartData(request)
 
 	cartItems = data['cartItems']
 	order = data['order']
 	items = data['items']
 
+	categories = Category.objects.all()
 	products = Product.objects.all()
-	context = {'products':products, 'cartItems':cartItems}
+	
+	current_category = None
+	if category_slug:
+		current_category = Category.objects.get(slug=category_slug)
+		products = products.filter(category=current_category)
+
+	context = {
+		'products': products, 
+		'cartItems': cartItems, 
+		'categories': categories,
+		'current_category': current_category
+	}
 	return render(request, 'store/store.html', context)
 
 
